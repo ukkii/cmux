@@ -423,3 +423,86 @@ struct SafeboxApprovalAttentionTrackerTests {
         #expect(target.announcements.count == 1)
     }
 }
+
+@MainActor
+@Suite("Safebox approval alert", .timeLimit(.minutes(1)))
+struct SafeboxApprovalAlertControllerTests {
+    @MainActor
+    private final class FakeHost: SafeboxApprovalAlertHosting {
+        var inView: Set<UUID> = []
+        var shown: [[SafeboxApprovalAlertItem]] = []
+        var hideCount = 0
+        var attentionCount = 0
+
+        func isSurfaceInView(surfaceID: UUID, workspaceID: UUID) -> Bool { inView.contains(surfaceID) }
+        func location(of session: SafeboxSessionKey) -> String? { "Work \u{203A} \(session.surfaceID.uuidString.prefix(4))" }
+        func show(_ items: [SafeboxApprovalAlertItem]) { shown.append(items) }
+        func hide() { hideCount += 1 }
+        func requestAttention() { attentionCount += 1 }
+    }
+
+    private func makeRequest(surfaceID: UUID) -> SafeboxApprovalRequest {
+        SafeboxApprovalRequest(
+            id: UUID(),
+            session: SafeboxSessionKey(surfaceID: surfaceID, agentSessionID: nil),
+            workspaceID: UUID(),
+            names: [SafeboxSecretName(normalizing: "NPM_TOKEN")!],
+            command: "npm publish",
+            createdAt: Date()
+        )
+    }
+
+    private func makeController(_ host: FakeHost) -> SafeboxApprovalAlertController {
+        SafeboxApprovalAlertController(registry: SafeboxApprovalRegistry(timeout: .seconds(600)), host: host)
+    }
+
+    @Test func showsOutOfViewSurfacesOnceEachAndHidesWhenAnswered() {
+        let host = FakeHost()
+        let controller = makeController(host)
+        let first = UUID()
+        let second = UUID()
+
+        controller.sync([makeRequest(surfaceID: first), makeRequest(surfaceID: second), makeRequest(surfaceID: first)])
+        #expect(host.shown.last?.map(\.surfaceID) == [first, second])
+        #expect(host.shown.last?.first?.location == "Work \u{203A} \(first.uuidString.prefix(4))")
+        #expect(host.attentionCount == 1)
+
+        controller.sync([])
+        #expect(host.hideCount == 1)
+    }
+
+    /// The user is looking at the terminal: its banner is enough.
+    @Test func staysHiddenWhileTheSurfaceIsInView() {
+        let host = FakeHost()
+        let controller = makeController(host)
+        let surface = UUID()
+        host.inView = [surface]
+
+        controller.sync([makeRequest(surfaceID: surface)])
+        #expect(host.shown.isEmpty)
+        #expect(host.attentionCount == 0)
+        controller.sync([])
+        #expect(host.hideCount == 0)
+    }
+
+    /// Switching to the terminal hides the alert; leaving it again shows it,
+    /// but the Dock icon bounces only once per request.
+    @Test func followsVisibilityAndBouncesOncePerRequest() {
+        let host = FakeHost()
+        let controller = makeController(host)
+        let surface = UUID()
+        let request = makeRequest(surfaceID: surface)
+
+        controller.sync([request])
+        host.inView = [surface]
+        controller.sync([request])
+        #expect(host.hideCount == 1)
+        host.inView = []
+        controller.sync([request])
+        #expect(host.shown.count == 2)
+        #expect(host.attentionCount == 1)
+
+        controller.sync([request, makeRequest(surfaceID: surface)])
+        #expect(host.attentionCount == 2)
+    }
+}

@@ -2441,6 +2441,8 @@
 		FE003107 /* RovoDevTranscriptPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE003007 /* RovoDevTranscriptPreview.swift */; };
 		F5300002A1B2C3D4E5F60718 /* RovoDevTranscriptPreviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5300003A1B2C3D4E5F60718 /* RovoDevTranscriptPreviewTests.swift */; };
 		19671DA24FE33B8CEA1ABA00 /* SafeboxAppAttentionMarking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 491B67B2534DA4841C1F8FFB /* SafeboxAppAttentionMarking.swift */; };
+		6D3CC0AEF95DB37D49211E02 /* SafeboxApprovalAlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0527D377F088F0F062F4D507 /* SafeboxApprovalAlertController.swift */; };
+		B1A77EF3411C04B97C38BC3D /* SafeboxApprovalAlertWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F5142B8F536C8408FFED1CC /* SafeboxApprovalAlertWindow.swift */; };
 		028DC9363FFE1ABBC69E67CC /* SafeboxApprovalAttentionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7FF29FAFEF7F41992CF1A66 /* SafeboxApprovalAttentionTracker.swift */; };
 		D3C21DC5B83D25090B84FD2B /* SafeboxApprovalBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = C54916E026A822A2723DDFE0 /* SafeboxApprovalBanner.swift */; };
 		561892721E500FDD1A1D2F0A /* SafeboxApprovalBannerModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF57861832F64B9011FA38B /* SafeboxApprovalBannerModelTests.swift */; };
@@ -6137,6 +6139,8 @@
 		FE003007 /* RovoDevTranscriptPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RovoDevTranscriptPreview.swift; sourceTree = "<group>"; };
 		F5300003A1B2C3D4E5F60718 /* RovoDevTranscriptPreviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RovoDevTranscriptPreviewTests.swift; sourceTree = "<group>"; };
 		491B67B2534DA4841C1F8FFB /* SafeboxAppAttentionMarking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Safebox/SafeboxAppAttentionMarking.swift; sourceTree = "<group>"; };
+		0527D377F088F0F062F4D507 /* SafeboxApprovalAlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Safebox/SafeboxApprovalAlertController.swift; sourceTree = "<group>"; };
+		3F5142B8F536C8408FFED1CC /* SafeboxApprovalAlertWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Safebox/UI/SafeboxApprovalAlertWindow.swift; sourceTree = "<group>"; };
 		A7FF29FAFEF7F41992CF1A66 /* SafeboxApprovalAttentionTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Safebox/SafeboxApprovalAttentionTracker.swift; sourceTree = "<group>"; };
 		C54916E026A822A2723DDFE0 /* SafeboxApprovalBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Safebox/UI/SafeboxApprovalBanner.swift; sourceTree = "<group>"; };
 		4BF57861832F64B9011FA38B /* SafeboxApprovalBannerModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SafeboxApprovalBannerModelTests.swift"; sourceTree = "<group>"; };
@@ -10005,6 +10009,8 @@
 				B919915CF5F541076167EF2D /* SafeboxSecretRow.swift */,
 				72A13589889219B8F4501EA7 /* SafeboxPlainTextField.swift */,
 				C54916E026A822A2723DDFE0 /* SafeboxApprovalBanner.swift */,
+				3F5142B8F536C8408FFED1CC /* SafeboxApprovalAlertWindow.swift */,
+				0527D377F088F0F062F4D507 /* SafeboxApprovalAlertController.swift */,
 				A7FF29FAFEF7F41992CF1A66 /* SafeboxApprovalAttentionTracker.swift */,
 				491B67B2534DA4841C1F8FFB /* SafeboxAppAttentionMarking.swift */,
 				B49EDA2DF1892BA6AA37A87E /* SafeboxCaptureConcealment.swift */,
@@ -13230,6 +13236,8 @@
 				FE003105 /* RovoDevIndex.swift in Sources */,
 				FE003107 /* RovoDevTranscriptPreview.swift in Sources */,
 				19671DA24FE33B8CEA1ABA00 /* SafeboxAppAttentionMarking.swift in Sources */,
+				6D3CC0AEF95DB37D49211E02 /* SafeboxApprovalAlertController.swift in Sources */,
+				B1A77EF3411C04B97C38BC3D /* SafeboxApprovalAlertWindow.swift in Sources */,
 				028DC9363FFE1ABBC69E67CC /* SafeboxApprovalAttentionTracker.swift in Sources */,
 				D3C21DC5B83D25090B84FD2B /* SafeboxApprovalBanner.swift in Sources */,
 				D6196389B46E67DCC333DD2B /* SafeboxApprovalRegistry.swift in Sources */,

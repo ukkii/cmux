@@ -467,6 +467,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         registry: safeboxApprovals,
         target: SafeboxAppAttentionMarking(appDelegate: self)
     )
+    /// Floats a Safebox request above every app while its banner is out of view.
+    private lazy var safeboxApprovalAlert = SafeboxApprovalAlertController(
+        registry: safeboxApprovals,
+        host: SafeboxApprovalAlertWindow(appDelegate: self, approvals: safeboxApprovals)
+    )
     /// What the Vault sidebar's Safebox tab needs, over the same two instances.
     var safeboxUIDependencies: SafeboxUIDependencies {
         SafeboxUIDependencies(
@@ -1517,6 +1522,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             startSudoApprovalCoordinator()
         }
         safeboxApprovalAttention.start()
+        if !isRunningUnderXCTest {
+            safeboxApprovalAlert.start()
+        }
         // Prewarm the restorable-agent index (see closedPanelHistoryEntry) and the agent
         // message journal off the main thread, so the first close or command palette open
         // after launch doesn't load either synchronously on main.
@@ -2356,7 +2364,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
     /// "Workspace › Tab" for a session the Safebox tab lists as granted, or nil
     /// when its surface is no longer in a main window's workspace.
-    private func safeboxSessionLabel(for session: SafeboxSessionKey) -> String? {
+    func safeboxSessionLabel(for session: SafeboxSessionKey) -> String? {
         guard let workspace = workspaceContainingPanel(panelId: session.surfaceID)?.workspace else { return nil }
         guard let panelTitle = workspace.panelTitle(panelId: session.surfaceID), !panelTitle.isEmpty else {
             return workspace.title

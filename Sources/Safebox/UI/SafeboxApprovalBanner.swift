@@ -209,8 +209,8 @@ struct SafeboxApprovalBanner: View {
     }
 
     /// Pale mint in light appearance; a dark green in dark appearance so the
-    /// primary (light) text keeps its contrast.
-    private static var backgroundColor: NSColor {
+    /// primary (light) text keeps its contrast. The floating alert uses it too.
+    static var backgroundColor: NSColor {
         NSColor(name: nil) { appearance in
             let isDark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
             return isDark
